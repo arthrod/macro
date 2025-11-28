@@ -155,23 +155,6 @@ function define(mode: string, command: string) {
             : mode === 'production'
               ? JSON.stringify('/')
               : JSON.stringify('/'),
-    'import.meta.env.__LOCAL_GQL_SERVER__':
-      process.env.LOCAL_GQL_SERVER === 'true',
-    'import.meta.env.__MACRO_GQL_SERVICE__':
-      process.env.LOCAL_GQL_SERVER === 'true'
-        ? (() => {
-            console.log('Using Local GQL server');
-            return '"http://localhost:8080/graphql/"';
-          })()
-        : mode === 'development'
-          ? (() => {
-              console.log('Using Dev GQL server');
-              return '"https://api-dev.macro.com/graphql/"';
-            })()
-          : (() => {
-              console.log('Using Prod GQL server');
-              return '"https://api.macro.com/graphql/"';
-            })(),
     'import.meta.env.__LOCAL_DOCKER__': process.env.LOCAL_DOCKER === 'true',
     'import.meta.env.__LOCAL_JWT__': JSON.stringify(process.env.LOCAL_JWT),
   };
