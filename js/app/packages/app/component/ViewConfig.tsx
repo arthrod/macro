@@ -1,6 +1,6 @@
 import {
-  VIEWS,
-  type View,
+  DEFAULT_VIEWS,
+  type DefaultView,
   type ViewId,
   type ViewLabel,
 } from '@core/types/view';
@@ -264,22 +264,22 @@ const ALL_VIEWCONFIG_DEFAULTS = {
       },
     },
   },
-} satisfies Record<View, Omit<DeepPartial<ViewConfigEnhanced>, 'id'>>;
+} satisfies Record<DefaultView, Omit<DeepPartial<ViewConfigEnhanced>, 'id'>>;
 
 export const VIEWCONFIG_DEFAULTS = Object.fromEntries(
   Object.entries(ALL_VIEWCONFIG_DEFAULTS).filter(([key]) =>
-    VIEWS.includes(key as View)
+    DEFAULT_VIEWS.includes(key as DefaultView)
   )
-) as Record<View, Omit<ViewConfigEnhanced, 'id'>>;
+) as Record<DefaultView, Omit<ViewConfigEnhanced, 'id'>>;
 
 export const VIEWCONFIG_DEFAULTS_IDS = Object.keys(
   VIEWCONFIG_DEFAULTS
-) as View[];
+) as DefaultView[];
 export const VIEWCONFIG_DEFAULTS_IDS_ENUM = Object.fromEntries(
   Object.entries(VIEWCONFIG_DEFAULTS).map(([key]) => {
     return [key, key];
   })
-) as Record<View, string>;
+) as Record<DefaultView, string>;
 
 export const VIEWCONFIG_FILTER_SHOW_OPTIONS: readonly FilterOptions['notificationFilter'][] =
   ['all', 'unread', 'notDone'] as const;
