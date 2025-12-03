@@ -62,7 +62,6 @@ export type FilterOptions = {
   typeFilter: EntityType[];
   documentTypeFilter: DocumentTypeFilter[];
   projectFilter?: string;
-  emailFilter?: 'inbox' | 'sent' | 'drafts' | 'all';
   fromFilter?: WithCustomUserInput<'user' | 'contact'>[];
 };
 
@@ -165,7 +164,6 @@ const ALL_VIEWCONFIG_DEFAULTS = {
     view: 'Inbox',
     filters: {
       notificationFilter: 'notDone',
-      emailFilter: 'sent',
     },
     sort: {
       sortBy: 'updated_at',
@@ -232,16 +230,10 @@ const ALL_VIEWCONFIG_DEFAULTS = {
       showUnreadIndicator: true,
     },
   },
-  docs: {
-    view: 'Docs',
+  files: {
+    view: 'Files',
     filters: {
       typeFilter: ['document'],
-    },
-  },
-  ai: {
-    view: 'Ai',
-    filters: {
-      typeFilter: ['chat'],
     },
   },
   folders: {
@@ -297,9 +289,6 @@ export const VIEWCONFIG_SORT_ORDER: readonly SortOptions['sortOrder'][] = [
   'ascending',
   'descending',
 ] as const;
-export const VIEWCONFIG_FILTER_EMAIL_OPTIONS: readonly NonNullable<
-  FilterOptions['emailFilter']
->[] = ['inbox', 'sent', 'drafts', 'all'] as const;
 export const VIEWCONFIG_FILTER_DOCUMENT_TYPE_FILTER: readonly FilterOptions['documentTypeFilter'][number][] =
   ['md', 'code', 'image', 'canvas', 'pdf', 'unknown'] as const;
 export const VIEWCONFIG_FILTER_ENTITY_TYPE: readonly FilterOptions['typeFilter'][number][] =

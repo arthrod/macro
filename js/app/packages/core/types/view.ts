@@ -1,9 +1,8 @@
 export const DEFAULT_VIEWS = [
   'inbox',
   'emails',
-  'comms',
-  'docs',
-  'ai',
+  'people',
+  'files',
   'folders',
   'all',
 ] as const;
