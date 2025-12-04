@@ -12,6 +12,7 @@ import { getScrollParent } from '@core/util/scrollParent';
 import { waitForFrames } from '@core/util/sleep';
 import type { EntityData } from '@macro-entity';
 import { entityHasUnreadNotifications } from '@notifications';
+import type { PreviewViewStandardLabel } from '@service-email/generated/schemas';
 import { useTutorialCompleted } from '@service-gql/client';
 import { storageServiceClient } from '@service-storage/client';
 import { createLazyMemo } from '@solid-primitives/memo';
@@ -75,13 +76,13 @@ export type UnifiedListContext = {
   virtualizerHandleSignal: Signal<VirtualizerHandle | undefined>;
   entityListRefSignal: Signal<HTMLDivElement | undefined>;
   entitiesSignal: Signal<EntityData[] | undefined>;
-  emailViewSignal: Signal<'inbox' | 'sent' | 'drafts' | 'all'>;
+  emailViewSignal: Signal<PreviewViewStandardLabel>;
   showHelpDrawer: Accessor<Set<string>>;
   setShowHelpDrawer: Setter<Set<string>>;
   actionRegistry: EntityActionRegistry;
 };
 
-const DEFAULT_VIEW_ID: DefaultView = 'inbox';
+const DEFAULT_VIEW_ID: DefaultView = 'signal';
 
 const DEFAULT_VIEW_IDS_SET = new Set(VIEWCONFIG_DEFAULTS_IDS);
 
@@ -93,9 +94,7 @@ export function createSoupContext(): UnifiedListContext {
   const virtualizerHandleSignal = createSignal<VirtualizerHandle>();
   const entityListRefSignal = createSignal<HTMLDivElement>();
   const entitiesSignal = createSignal<EntityData[]>();
-  const emailViewSignal = createSignal<'inbox' | 'sent' | 'drafts' | 'all'>(
-    'inbox'
-  );
+  const emailViewSignal = createSignal<PreviewViewStandardLabel>('inbox');
   const tutorialCompleted = useTutorialCompleted();
   const [showHelpDrawer, setShowHelpDrawer] = createSignal<Set<string>>(
     !tutorialCompleted() ? new Set(DEFAULT_VIEWS) : new Set()

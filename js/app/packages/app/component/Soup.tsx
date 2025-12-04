@@ -85,13 +85,13 @@ const ViewWithSearch: Component<{
   return (
     <ViewTab viewId={props.viewId}>
       <Switch>
-        <Match
+        {/* <Match
           when={props.viewId === 'emails' && DEFAULT_VIEWS.includes('emails')}
         >
           <Suspense>
             <EmailView />
           </Suspense>
-        </Match>
+        </Match> */}
         <Match when={props.viewId === 'all' && DEFAULT_VIEWS.includes('all')}>
           <Suspense>
             <AllView />

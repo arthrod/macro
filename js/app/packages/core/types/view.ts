@@ -1,6 +1,6 @@
 export const DEFAULT_VIEWS = [
-  'inbox',
-  'emails',
+  'signal',
+  'noise',
   'people',
   'files',
   'folders',

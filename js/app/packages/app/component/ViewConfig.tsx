@@ -112,6 +112,18 @@ export type ViewConfigEnhanced = {
   hotkeyOptions?: Partial<HotkeyOptions>;
 } & ViewConfigBase;
 
+export type ClientFilterContext = {
+  soupContext?: UnifiedListContext;
+};
+
+export type ClientFilter = {
+  id: string;
+  predicate: (
+    entity: WithNotification<EntityData>,
+    ctx?: ClientFilterContext
+  ) => boolean;
+};
+
 export const VIEWCONFIG_BASE: ViewConfigBase = {
   sort: {
     type: 'systemSortOption',
@@ -160,8 +172,8 @@ export const PROJECT_VIEWCONFIG_BASE: ViewConfigBase = {
 };
 
 const ALL_VIEWCONFIG_DEFAULTS = {
-  inbox: {
-    view: 'Inbox',
+  signal: {
+    view: 'Signal',
     filters: {
       notificationFilter: 'notDone',
     },
@@ -186,36 +198,27 @@ const ALL_VIEWCONFIG_DEFAULTS = {
       },
     },
   },
-  emails: {
-    view: 'Emails',
+  noise: {
+    view: 'Noise',
     filters: {
-      typeFilter: ['email'],
+      notificationFilter: 'notDone',
     },
     sort: {
       sortBy: 'updated_at',
     },
     display: {
+      unrollNotifications: true,
       showUnreadIndicator: true,
     },
     hotkeyOptions: {
       e: (entity, extra) => {
-        if (extra?.soupContext) {
-          const {
-            emailViewSignal: [emailView],
-          } = extra.soupContext;
-          if (emailView() === 'inbox') {
-            if (entity.type === 'email') {
-              archiveEmail(entity.id, {
-                isDone: entity.done,
-                optimisticallyExclude: true,
-              });
-            }
-            return true;
-          }
-        }
-
         if (entity.type === 'email') {
-          archiveEmail(entity.id, { isDone: entity.done });
+          archiveEmail(entity.id, {
+            isDone: entity.done,
+          });
+        }
+        if (extra?.notificationSource) {
+          markNotificationsForEntityAsDone(extra.notificationSource, entity);
         }
         return true;
       },
@@ -293,6 +296,48 @@ export const VIEWCONFIG_FILTER_DOCUMENT_TYPE_FILTER: readonly FilterOptions['doc
   ['md', 'code', 'image', 'canvas', 'pdf', 'unknown'] as const;
 export const VIEWCONFIG_FILTER_ENTITY_TYPE: readonly FilterOptions['typeFilter'][number][] =
   ['channel', 'chat', 'document', 'email', 'project'] as const;
+
+// Placeholder filters - implement actual logic later
+export const signalFilter: ClientFilter = {
+  id: 'signal',
+  predicate: (entity, _ctx) => {
+    if (entity.type === 'email') {
+      console.log(entity);
+    }
+    return true;
+  },
+};
+
+export const noiseFilter: ClientFilter = {
+  id: 'noise',
+  predicate: (_entity, _ctx) => {
+    // Placeholder: filter for low priority items
+    // TODO: Implement actual priority logic
+    return true;
+  },
+};
+
+export const VIEW_CLIENT_FILTERS: Record<ViewId, ClientFilter[]> = {
+  signal: [signalFilter],
+  noise: [noiseFilter],
+  people: [],
+  files: [],
+  folders: [],
+  all: [],
+};
+
+export function applyClientFilters(
+  entityList: WithNotification<EntityData>[],
+  viewId: ViewId,
+  ctx?: ClientFilterContext
+): WithNotification<EntityData>[] {
+  const filters = VIEW_CLIENT_FILTERS[viewId] ?? [];
+  if (filters.length === 0) return entityList;
+
+  return entityList.filter((entity) => {
+    return filters.every((filter) => filter.predicate(entity, ctx));
+  });
+}
 
 export async function archiveEmail(
   id: string,
