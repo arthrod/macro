@@ -221,8 +221,8 @@ const ALL_VIEWCONFIG_DEFAULTS = {
       },
     },
   },
-  comms: {
-    view: 'Comms',
+  people: {
+    view: 'People',
     filters: {
       typeFilter: ['channel'],
     },
