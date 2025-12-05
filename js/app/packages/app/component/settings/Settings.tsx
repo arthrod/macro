@@ -17,6 +17,7 @@ import { Tabs } from '@kobalte/core/tabs';
 import MacroJump from '../MacroJump';
 import { Account } from './Account';
 import Dialog from '@corvu/dialog';
+import { Inbox } from './Inbox';
 
 export const [viewportOffset, setViewportOffset] = createSignal(0);
 
@@ -108,6 +109,10 @@ export function Settings() {
       tabs.push({ value: 'AI Memory', label: 'AI Memory' })
     }
 
+    if(DEV_MODE_ENV){
+      tabs.push({ value: 'Inbox', label: 'Inbox' })
+    }
+
     return tabs;
   });
 
@@ -148,7 +153,7 @@ export function Settings() {
           <Tabs
             value={activeTabId()}
             onChange={(value: string | undefined) => {
-              if(value && (value === 'Account' || value === 'Subscription' || value === 'Organization' || value === 'Appearance' || value === 'Notification' || value === 'Mobile' || value === 'AI Memory')){
+              if(value && (value === 'Account' || value === 'Subscription' || value === 'Organization' || value === 'Appearance' || value === 'Notification' || value === 'Mobile' || value === 'AI Memory' || value === 'Inbox')){
                 setActiveTabId(value as SettingsTab);
                 track(TrackingEvents.SETTINGS.CHANGETAB, { tab: value });
               }
@@ -252,6 +257,11 @@ export function Settings() {
               <Show when={ENABLE_AI_MEMORY}>
                 <Tabs.Content value="AI Memory" class="h-full">
                   <AiMemory />
+                </Tabs.Content>
+              </Show>
+              <Show when={DEV_MODE_ENV}>
+                <Tabs.Content value="Inbox" class="h-full">
+                  <Inbox />
                 </Tabs.Content>
               </Show>
             </div>
